@@ -8,14 +8,17 @@
 2) edit .ssh/config on local machine so you have access (via public key encryption)
 The following steps will eventually be achieved by running the install config_frontend script [todo]
 
-3) Copy all the files to (and create your) your public_html folder
+3)???? Copy all the files to (and create your) your public_html folder
 
-4) At this point ran:
+4) At this point run:
 
+    sudo apt-get update
     sudo apt-get install lamp-server^
 
-4.5)
-to do substitute:
+4.5) Change doc root:
+    sudo nano /etc/apache2/sites-enabled/000-default.conf
+
+substitute:
     DocumentRoot /var/www/html
 with
     DocumentRoot /home/ubuntu/public_html
@@ -29,7 +32,7 @@ with
     sudo apt-get install git
 
 6.2) Pull the git repo:
-
+    (run in public_html)
     git clone https://github.com/lionfish0/traffic.git
 
 7) Install mysql
@@ -53,7 +56,9 @@ c) Log out of the root database interface, then run:
     mysql -p < setupdb.sql 
 (sets up the database etc)
 
+9) Finally:
 
+    sudo service apache2 restart
 
 as I wanted PHP, this might avoid some of the earlier steps, or mess them up.
 
