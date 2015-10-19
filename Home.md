@@ -65,22 +65,25 @@ c) Log out of the root database interface, then run:
     mysql -p < setupdb.sql 
 (sets up the database etc)
 
-9) Finally:
+
+9) You'll need to run:
+
+sudo apt-get install php5-gd
+
+10) Finally:
 
     sudo service apache2 restart
 
-10) We now need to adjust the settings.php file, to point to the mysql database that you set up. The username is 'ubuntu', the database is 'traffic'.
+11) We now need to adjust the settings.php file, to point to the mysql database that you set up. The username is 'ubuntu', the database is 'traffic'.
 
-11) Follow the instructions in the readme, reproduced here:
-
+12) Follow the instructions in the readme, reproduced here:
 a) make a folder called 'data' (place in 'traffic' with php files) with the raw images in 
 b) Set .htaccess to stop public access to this folder.
 c) copy the folder and call it small_data: cp data small_data -r
 d) Run: sudo apt-get install imagemagick
 e) Run in each subfolder: mogrify -resize 460x345 *.JPG [9.982% of original dimensions].
 f) make a 'segmented' folder, configure apache etc to hide directory listings of this folder.
-
-g) call the addImageFilesToDatabase.php function (this notes into the database all the images in 'data').
+g) call the addImageFilesToDatabase.php function (this notes into the database all the images in 'data'). I ran this from the commandline. Might be an access/permission problem (TO DO CHECK!)
 h) When enough images have been segmented, call the slice.php function.
 i) The segmented images can be transcribed.
 j) To allow a user access to certain columns, change their 'level' in the database.
