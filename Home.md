@@ -15,13 +15,22 @@ The following steps will eventually be achieved by running the install config_fr
     sudo apt-get update
     sudo apt-get install lamp-server^
 
-4.5) Change doc root:
+4.5) Add modules and change doc root:
+    cd /etc/apache2/mods-enabled
+    sudo ln -s ../mods-available/userdir.conf userdir.conf
+    sudo ln -s ../mods-available/userdir.load userdir.load
+    sudo /etc/init.d/apache2 restart 
+
+4.7)
     sudo nano /etc/apache2/sites-enabled/000-default.conf
 
 substitute:
     DocumentRoot /var/www/html
 with
     DocumentRoot /home/ubuntu/public_html
+
+4.9) sudo nano /etc/apache2/mods-available/php5.conf
+Comment out lines as directed in config file, to allow user directories to have php in.
 
 5) Create public_html in your new 'ubuntu' home directory
 
@@ -61,5 +70,3 @@ c) Log out of the root database interface, then run:
     sudo service apache2 restart
 
 as I wanted PHP, this might avoid some of the earlier steps, or mess them up.
-
-
