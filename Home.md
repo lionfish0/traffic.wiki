@@ -84,6 +84,6 @@ d) Run: sudo apt-get install imagemagick
 e) Run in each subfolder: mogrify -resize 460x345 *.JPG [9.982% of original dimensions].
 f) make a 'segmented' folder, configure apache etc to hide directory listings of this folder.
 g) call the addImageFilesToDatabase.php function (this notes into the database all the images in 'data'). I ran this from the commandline. Might be an access/permission problem (TO DO CHECK!)
-h) When enough images have been segmented, call the slice.php function.
-i) The segmented images can be transcribed.
-j) To allow a user access to certain columns, change their 'level' in the database.
+h) When enough images have been segmented, call the slice.php script (commandline or via a browser)
+i) The segmented images can then be transcribed.
+j) To allow a user access to certain columns, change their 'level' in the database (0 = basic user, 1 or more = user that can see more columns).
