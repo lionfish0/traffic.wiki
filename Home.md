@@ -87,3 +87,10 @@ g) call the addImageFilesToDatabase.php function (this notes into the database a
 h) When enough images have been segmented, call the slice.php script (commandline or via a browser)
 i) The segmented images can then be transcribed.
 j) To allow a user access to certain columns, change their 'level' in the database (0 = basic user, 1 or more = user that can see more columns).
+
+13) Security
+You'll need to make the directories unlistable:
+        <Directory /home/ubuntu/public_html/traffic>
+                Options -Indexes
+        </Directory>
+And make the data folder (and contents) globally inaccessible.
